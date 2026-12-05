@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOTAN — Mandalas cinéticas hechas en Colombia</title>
+  <meta name="description" content="KOTAN diseña y fabrica mandalas cinéticas para interiores en Colombia. Conoce la colección Movimiento y consulta tamaños, colores y acabados.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="KOTAN">
+  <meta property="og:title" content="KOTAN — Colección 001 · Movimiento">
+  <meta property="og:description" content="Mandalas cinéticas para interiores, diseñadas y fabricadas por encargo en Colombia.">
+  <meta property="og:image" content="/assets/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Visualización de una mandala en marfil sobre un muro iluminado.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/kotan.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/main.js"></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="mark" viewBox="0 0 14 14"><path d="M1 8.5 6 3.5h4M4 11h4l5-5" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3.5 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 20 20"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="pause" viewBox="0 0 20 20"><path d="M7.5 5v10m5-10v10" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="play" viewBox="0 0 20 20"><path d="m8 5 7 5-7 5Z" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner frame">
+      <a class="brand" href="#inicio" aria-label="KOTAN, inicio">KOTAN<svg aria-hidden="true"><use href="#mark"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" hidden>Menú<span aria-hidden="true"></span></button>
+      <nav id="nav-principal" aria-label="Navegación principal">
+        <a href="#coleccion">Colección</a>
+        <a href="#personalizacion">Personalización</a>
+        <a href="#nosotros">Nosotros</a>
+        <a class="contact-link" href="#contacto">Contacto <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label">Colección 001 <span></span> Movimiento</p>
+        <h1 id="hero-title">Esculturas<br><em>cinéticas</em></h1>
+        <p class="hero-description">Mandalas para interiores.<br> Diseñadas y fabricadas en Colombia.</p>
+        <a class="button" href="#coleccion">Explorar la colección <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="hero-figure" aria-label="Visualizaciones de ambiente">
+        <div class="hero-images" id="hero-images">
+          <img data-hero-image width="1672" height="941" src="assets/img/marfil-1200.webp"
+            srcset="assets/img/marfil-720.webp 720w, assets/img/marfil-1200.webp 1200w, assets/img/marfil-1672.webp 1672w"
+            sizes="(max-width: 720px) 100vw, 65vw" fetchpriority="high" alt="Mandala en marfil sobre un muro bañado por la luz de un ventanal.">
+        </div>
+        <figcaption class="hero-caption">
+          <span>Visualización de ambiente</span>
+          <button type="button" id="hero-toggle" class="icon-button" aria-controls="hero-images" aria-label="Pausar transición de imágenes" hidden>
+            <svg aria-hidden="true"><use href="#pause"/></svg>
+          </button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="coleccion" class="section collection frame" aria-labelledby="collection-title">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">Colección 001</p>
+          <h2 id="collection-title">Movimiento</h2>
+        </div>
+        <p>Esculturas de pared en las que el dibujo cambia con el giro de las capas. Fabricamos cada pieza por encargo.</p>
+      </div>
+      <div class="collection-grid" id="collection-gallery"></div>
+      <noscript><p>Activa JavaScript para consultar la galería y las referencias comerciales.</p></noscript>
+      <div class="commercial" id="tamanos">
+        <div class="commercial-intro">
+          <h3>Tamaños y acabados</h3>
+          <p>Para otras medidas, colores y acabados, consulta las opciones de fabricación.</p>
+          <a class="text-link" href="#personalizacion">Consultar otras opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <ul class="pricing" id="pricing" aria-label="Referencias de precio"></ul>
+      </div>
+    </section>
+
+    <section class="movement surface" aria-labelledby="movement-title">
+      <div class="frame movement-grid">
+        <figure class="movement-figure" id="movement-media">
+          <img width="1672" height="941" src="assets/img/detalle-1200.webp"
+            srcset="assets/img/detalle-720.webp 720w, assets/img/detalle-1200.webp 1200w, assets/img/detalle-1672.webp 1672w"
+            sizes="(max-width: 720px) 100vw, 58vw" loading="lazy" decoding="async" alt="Detalle de las capas superpuestas en una mandala en marfil.">
+          <figcaption>Detalle de la visualización</figcaption>
+        </figure>
+        <div class="movement-copy">
+          <h2 id="movement-title">El movimiento</h2>
+          <p>Las capas se superponen. Al girar, sus líneas coinciden y se separan, y el dibujo cambia frente a la mirada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="personalizacion" class="section custom frame" aria-labelledby="custom-title">
+      <div>
+        <h2 id="custom-title">Personalización</h2>
+        <p>Si tienes un lugar en mente, cuéntanos sus medidas y los colores que te interesan. Revisamos el diseño y el acabado antes de confirmar la cotización.</p>
+      </div>
+      <div class="custom-options">
+        <ul aria-label="Opciones de consulta">
+          <li>Diseño</li><li>Diámetro</li><li>Colores</li><li>Acabado</li>
+        </ul>
+        <button type="button" class="button" data-quote hidden>Solicitar cotización <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+      </div>
+    </section>
+
+    <section class="section interiors frame" aria-labelledby="interiors-title">
+      <div class="section-intro">
+        <h2 id="interiors-title">En interiores</h2>
+        <p>Dos visualizaciones para apreciar cómo la luz y el contraste cambian la presencia de la pieza en un muro.</p>
+      </div>
+      <div class="interiors-grid" id="interiors-gallery"></div>
+    </section>
+
+    <section id="nosotros" class="section about frame" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Sobre KOTAN</h2>
+        <p>KOTAN es un proyecto colombiano de diseño y fabricación de objetos decorativos. Trabajamos con la geometría y el movimiento, con una sensibilidad cercana a la estética japonesa.</p>
+        <p>El nombre viene de <span lang="ja">枯淡</span>, un concepto japonés asociado a la sencillez y al refinamiento discreto.</p>
+      </div>
+    </section>
+
+    <section id="contacto" class="surface contact" aria-labelledby="contact-title">
+      <div class="frame contact-grid">
+        <h2 id="contact-title">Pedidos y envíos</h2>
+        <div>
+          <p>Fabricamos por encargo y enviamos a toda Colombia. Los detalles de la pieza y del envío se acuerdan en cada pedido.</p>
+          <a class="button" data-whatsapp hidden>Consultar por WhatsApp <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a class="button" data-email hidden>Escribir por correo <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <p class="contact-status" data-no-contact hidden>El canal de atención para pedidos está pendiente de publicación.</p>
+          <noscript><p class="contact-status">Activa JavaScript para consultar los canales de atención.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="KOTAN, inicio">KOTAN<svg aria-hidden="true"><use href="#mark"/></svg></a>
+          <p>Objetos de autor.</p>
+        </div>
+        <nav aria-label="Navegación del pie de página">
+          <a href="#coleccion">Colección</a>
+          <a href="#personalizacion">Personalización</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+          <a data-instagram hidden>Instagram <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a data-whatsapp hidden>WhatsApp <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </nav>
+      </div>
+      <div class="footer-end"><span>Colombia</span><span>© KOTAN. Derechos reservados.</span></div>
+    </div>
+  </footer>
+
+  <dialog id="quote-dialog" aria-labelledby="quote-title">
+    <div class="dialog-head">
+      <h2 id="quote-title">Cotiza tu pieza</h2>
+      <button class="icon-button close" type="button" aria-label="Cerrar cotización">×</button>
+    </div>
+    <p>Indica lo que ya tengas definido. Puedes dejar campos en blanco.</p>
+    <form id="quote-form">
+      <div class="form-grid">
+        <label>Diseño o referencia<input name="design" type="text" maxlength="100"></label>
+        <label>Diámetro (cm)<input name="size" type="number" min="1" max="999" inputmode="numeric"></label>
+        <label>Colores<input name="colors" type="text" maxlength="100"></label>
+        <label>Acabado<input name="finish" type="text" maxlength="100"></label>
+        <label class="full">Ciudad de entrega<input name="city" type="text" maxlength="100" autocomplete="address-level2"></label>
+      </div>
+      <p class="contact-status" data-no-contact hidden>El canal de atención está pendiente. Puedes copiar tu consulta para guardarla.</p>
+      <button class="button" type="submit" id="quote-submit"></button>
+      <label class="quote-copy" hidden>Texto de la consulta<textarea rows="5" readonly></textarea></label>
+      <p class="form-status" role="status"></p>
+    </form>
+  </dialog>
+  <template id="media-figure">
+    <figure>
+      <div class="image-panel"></div>
+      <figcaption><span class="media-title"></span><span class="media-label"></span></figcaption>
+    </figure>
+  </template>
+</body>
+</html>

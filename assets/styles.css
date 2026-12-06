@@ -1,15 +1,4 @@
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("fonts/instrument-serif.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("fonts/instrument-serif-italic.woff2") format("woff2");
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: "DM Sans";
   src: url("fonts/dm-sans.woff2") format("woff2");
   font-weight: 400 600;
@@ -24,7 +13,7 @@
   --ivory: #f7f5f0;
   --line: #dfdbd3;
   --space: clamp(1.25rem, 4.15vw, 5rem);
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: var(--sans);
   --sans: "DM Sans", system-ui, sans-serif;
 }
 
@@ -46,7 +35,7 @@ svg { display: block; }
 .frame { width: min(calc(100% - var(--space) * 2), 92rem); margin-inline: auto; }
 .section { padding-block: clamp(4.6rem, 8vw, 8rem); }
 .surface { background: var(--ivory); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+h1, h2, h3 { font-family: var(--sans); font-weight: 600; font-style: normal; overflow-wrap: break-word; }
 h2 { font-size: clamp(3.45rem, 6.4vw, 6.15rem); line-height: .94; letter-spacing: -.025em; }
 h3 { font-size: clamp(2.55rem, 4.2vw, 4rem); line-height: 1; letter-spacing: -.02em; }
 .eyebrow { color: var(--muted); font-size: .705rem; font-weight: 600; line-height: 1.5; letter-spacing: .19em; text-transform: uppercase; }
@@ -74,8 +63,8 @@ h3 { font-size: clamp(2.55rem, 4.2vw, 4rem); line-height: 1; letter-spacing: -.0
 .hero-copy { padding: .95rem 0 2.7rem; }
 .hero-label { display: flex; align-items: center; gap: .65rem; }
 .hero-label span { width: 1rem; height: 1px; background: #827a6d; }
-.hero h1 { margin: clamp(1.35rem, 2.5vw, 2.4rem) 0 clamp(1rem, 2vw, 1.95rem); font-size: clamp(4.3rem, 7.7vw, 9rem); line-height: .835; letter-spacing: -.033em; }
-.hero h1 em { font-weight: 400; }
+.hero h1 { margin: clamp(1.35rem, 2.5vw, 2.4rem) 0 clamp(1rem, 2vw, 1.95rem); font-size: clamp(4.3rem, 7.7vw, 9rem); line-height: .98; letter-spacing: -.033em; }
+.hero h1 em { font-weight: inherit; font-style: normal; }
 .hero-description { line-height: 1.55; }
 .hero-copy .button { margin-top: clamp(1.35rem, 2.55vw, 2.1rem); }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: clamp(.65rem, 1.95vw, 1.65rem); width: fit-content; min-height: 3.15rem; padding: .67rem 1.06rem; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-size: .86rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
@@ -108,7 +97,7 @@ figure figcaption { display: flex; flex-wrap: wrap; align-items: baseline; colum
 .pricing { display: grid; list-style: none; padding: 0; margin: 0; }
 .price-row { display: grid; grid-template-columns: minmax(5.2rem, .37fr) 1fr; gap: .4rem 1.15rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .price-row:first-child { border-top: 1px solid var(--line); }
-.price-size { font: 2.55rem/1.1 var(--serif); white-space: nowrap; }
+.price-size { font: 600 2.55rem/1.1 var(--sans); white-space: nowrap; }
 .price-info { padding-top: .19rem; }
 .price-finish { font-weight: 600; font-size: .88rem; }
 .price-amount, .price-note { color: var(--muted); font-size: .85rem; }
@@ -216,3 +205,12 @@ form .button { margin-top: 1rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* KOTAN — one typographic voice */
+em, i { font-style: normal; }
+strong, b { font-weight: 600; }
+button, input, textarea, select { font-family: var(--sans); }
+.hero h1 { font-size: clamp(3.4rem, 6.3vw, 7.4rem); letter-spacing: -.055em; }
+h2 { line-height: 1.04; letter-spacing: -.045em; }
+h3 { line-height: 1.08; letter-spacing: -.035em; }
+@media(max-width:720px){.hero h1{font-size:clamp(3rem,10.8vw,5.8rem)}h2{font-size:clamp(2.65rem,9vw,4.6rem)}}

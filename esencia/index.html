@@ -1,0 +1,87 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Descubre tu esencia — KOTAN</title><link rel="stylesheet" href="../assets/styles.css"><style>.experience{max-width:900px;margin:0 auto;padding:clamp(24px,6vw,80px) 0}.experience h1{font-size:clamp(3rem,8vw,6rem);line-height:.95;margin:18px 0}.experience p{color:var(--muted);margin:12px 0}.choices{display:grid;gap:8px;margin:24px 0}.choice{background:#f7f5f0;border:0;text-align:left;padding:16px;cursor:pointer}.choice:hover,.choice[aria-pressed=true]{background:var(--ink);color:white}.experience input,.experience select{font:inherit;padding:14px;width:100%;border:0;background:var(--ivory);margin:12px 0}.stage{background:#e9e7e3;max-width:540px;margin:20px auto}.stage svg{width:100%;height:auto}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.progress{height:2px;background:var(--line);margin:20px 0}.progress i{display:block;height:100%;background:var(--ink)}.result{text-align:center}.result .actions{justify-content:center}.result select{max-width:350px}.subtle{background:none;border:0;text-decoration:underline;cursor:pointer;padding:12px}.experience label{display:block}.experience .eyebrow{font-size:.72rem}</style></head><body><header class="site-header"><div class="header-inner frame"><a class="brand" href="../">KOTAN<svg viewBox="0 0 14 14"><path d="M1 8.5 6 3.5h4M4 11h4l5-5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></a><a href="../#coleccion">Volver a la colección</a></div></header><main class="frame"><section class="experience" id="app"></section></main><script type="module">
+import {catalog} from '../assets/catalog.js';
+const app=document.getElementById('app');
+const bank=[
+['¿Qué te mueve?','La aventura','La calma','El conocimiento','El afecto','La esperanza'],
+['¿Qué paisaje elegirías?','Montañas','Un lago','Un cielo estrellado','Un jardín','El amanecer'],
+['¿Qué buscas al despertar?','Un reto','Silencio','Aprender algo','Compartir','Una oportunidad'],
+['¿Qué te devuelve el equilibrio?','Caminar','Respirar','Leer','Un abrazo','Imaginar'],
+['¿Qué valor cuidas más?','Libertad','Paz','Verdad','Amor','Confianza'],
+['¿Qué te atrae del mar?','Las olas','La quietud','Su profundidad','La compañía','El horizonte'],
+['¿Cómo recibes un cambio?','Con valentía','Con paciencia','Con análisis','Con apertura','Con ilusión'],
+['¿Qué sonido prefieres?','Truenos','Lluvia suave','Una melodía precisa','Voces queridas','Pájaros'],
+['¿Qué momento disfrutas?','Una expedición','La pausa','Una conversación profunda','Una reunión','Un comienzo'],
+['¿Qué te inspira de un árbol?','Sus ramas','Su sombra','Su estructura','Sus raíces','Sus brotes'],
+['¿Qué quisieras cultivar?','Coraje','Serenidad','Sabiduría','Empatía','Optimismo'],
+['¿Qué guardas de un viaje?','La sorpresa','La tranquilidad','Lo aprendido','Las personas','Los sueños'],
+['¿Qué significa hogar?','Un punto de partida','Refugio','Orden','Encuentro','Futuro'],
+['¿Qué te ayuda a decidir?','Instinto','Tiempo','Razón','Corazón','Fe en el futuro'],
+['¿Qué te gusta del viento?','Su fuerza','Su suavidad','Sus patrones','Su cercanía','Su libertad'],
+['¿Qué buscas en el arte?','Energía','Armonía','Detalle','Emoción','Luz'],
+['¿Qué prefieres regalar?','Una experiencia','Un descanso','Un libro','Un recuerdo','Una sorpresa'],
+['¿Qué te inspira la noche?','Exploración','Reposo','Misterio','Intimidad','Estrellas'],
+['¿Qué te sostiene en días difíciles?','Determinación','Paciencia','Perspectiva','Compañía','Esperanza'],
+['¿Qué palabra elegirías hoy?','Impulso','Equilibrio','Claridad','Vínculo','Renacer'],
+['¿Qué te gusta de la lluvia?','Su intensidad','Su ritmo','Su ciclo','Su nostalgia','Lo que hace crecer'],
+['¿Qué aprecias de una amistad?','Espontaneidad','Confianza tranquila','Conversación','Lealtad','Alegría'],
+['¿Qué te gustaría dejar atrás?','El miedo','La prisa','La confusión','La distancia','El desaliento'],
+['¿Qué te atrae de una flor?','Su forma audaz','Su delicadeza','Su simetría','Su significado','Su apertura'],
+['¿Cómo disfrutas el tiempo libre?','Explorando','Descansando','Creando o estudiando','Con seres queridos','Soñando'],
+['¿Qué te inspira una montaña?','Superación','Silencio','Perspectiva','Pertenencia','Posibilidad'],
+['¿Qué buscas en una conversación?','Ideas nuevas','Escucha','Comprensión','Cercanía','Inspiración'],
+['¿Qué te hace sentir presente?','Moverme','Meditar','Observar','Acompañar','Crear'],
+['¿Qué representa un círculo?','Movimiento','Balance','Orden','Unidad','Continuidad'],
+['¿Qué estación te inspira?','Verano intenso','Invierno tranquilo','Otoño','Primavera compartida','Primavera naciente'],
+['¿Qué tipo de camino elegirías?','Desconocido','Apacible','Bien trazado','Acompañado','Hacia el sol'],
+['¿Qué te gusta de la luz?','El contraste','La suavidad','La precisión','La calidez','El brillo'],
+['¿Qué te enseña el tiempo?','Atreverse','Esperar','Comprender','Perdonar','Volver a empezar'],
+['¿Qué te gustaría sentir más?','Vitalidad','Calma','Lucidez','Ternura','Entusiasmo'],
+['¿Qué te atrae de una espiral?','Su impulso','Su fluidez','Su lógica','Su abrazo','Su expansión'],
+['¿Qué haces ante una incógnita?','Experimentar','Esperar','Investigar','Conversar','Imaginar'],
+['¿Qué recuerdo prefieres?','Una aventura','Una tarde tranquila','Un descubrimiento','Un encuentro','Un logro'],
+['¿Qué te inspira el fuego?','Fuerza','Calor sereno','Transformación','Reunión','Chispa'],
+['¿Qué significa crecer?','Superar límites','Encontrar equilibrio','Aprender','Cuidar','Abrirse'],
+['¿Qué te gusta de un río?','La corriente','El murmullo','Su recorrido','Lo que conecta','Su destino'],
+['¿Qué te da confianza?','Mi iniciativa','Mi paciencia','Mi criterio','Mis vínculos','Mis posibilidades'],
+['¿Qué forma te atrae?','Una punta','Una onda','Una trama','Un pétalo','Una espiral abierta'],
+['¿Qué buscas en un espacio?','Carácter','Quietud','Orden','Calidez','Luminosidad'],
+['¿Qué te gusta de la música?','El pulso','La pausa','La estructura','La emoción','La elevación'],
+['¿Qué te gustaría recordar mañana?','Que me atreví','Que respiré','Que aprendí','Que acompañé','Que avancé'],
+['¿Qué te inspira la tierra?','Relieve','Estabilidad','Capas','Raíces','Semillas'],
+['¿Qué significa libertad?','Explorar','Tener tiempo','Pensar','Ser auténtico','Elegir el futuro'],
+['¿Qué te atrae de un horizonte?','Lo desconocido','La amplitud','La perspectiva','Compartirlo','Lo que viene'],
+['¿Qué ritmo prefieres?','Intenso','Lento','Regular','En diálogo','Ascendente'],
+['¿Qué deseas que evoque tu creación?','Valentía','Paz','Curiosidad','Amor','Esperanza']];
+let ids=[],answers=[],name='',step=0,config,raf=0,playing=true,angles=[0,0],last=0;
+const palettes=[['#171717','#f8f7f2'],['#65452e','#c9a779'],['#263c57','#a9cce0'],['#ffffff','#b5b0a5'],['#342c40','#b5a3ce'],['#9b382d','#e7a68d'],['#174d55','#83c5c7'],['#292929','#c0a36b'],['#6b4534','#eee0c8'],['#314c80','#e9eef5'],['#a54b22','#f1b76b'],['#4e5967','#d5dce3'],['#73445b','#e3b6c7'],['#1d2631','#6f9db6'],['#533d2e','#ffffff']];
+const families=[['hook','comet','zigzag'],['wave','crescent','fan'],['moire','golden','orbit'],['flower','feather','crescent'],['spiral','golden','comet']];
+const titles=['Ímpetu','Serenidad','Claridad','Vínculo','Horizonte'];
+function hash(t){let h=2166136261;for(const c of t){h=Math.imul(h^c.codePointAt(0),16777619)}return h>>>0}
+function rng(h){return ()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)/4294967296}}
+function sample(){let a=Array.from({length:50},(_,i)=>i);for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
+function start(){cancelAnimationFrame(raf);app.innerHTML='<p class="eyebrow">Una experiencia KOTAN</p><h1>Descubre tu <em>esencia.</em></h1><p>Cinco preguntas para crear una mandala que tenga algo de ti.</p><form><label>Tu nombre completo<input required maxlength="120" autocomplete="name" placeholder="Nombre completo"></label><button class="button">Comenzar</button></form>';app.querySelector('form').onsubmit=e=>{e.preventDefault();name=app.querySelector('input').value.trim();if(!name)return;ids=sample();answers=[];step=0;question()}}
+function question(){let q=bank[ids[step]];app.innerHTML='<p class="eyebrow">Descubre tu esencia · '+(step+1)+' / 5</p><div class="progress"><i style="width:'+((step+1)*20)+'%"></i></div><h1>'+q[0]+'</h1><div class="choices"></div>';q.slice(1).forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.setAttribute('aria-pressed',String(answers[step]===i));b.onclick=()=>{answers[step]=i;if(++step===5)finish();else question()};app.querySelector('.choices').append(b)});if(step){let b=document.createElement('button');b.className='subtle';b.textContent='Anterior';b.onclick=()=>{step--;question()};app.append(b)}}
+function make(){let pairs=ids.map((id,i)=>[id,answers[i]]).sort((a,b)=>a[0]-b[0]);let seed=hash(name.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')+'|'+JSON.stringify(pairs)),r=rng(seed),pick=a=>a[Math.floor(r()*a.length)],score=[0,0,0,0,0];answers.forEach(a=>score[a]++);let dominant=score.indexOf(Math.max(...score)),palette=palettes[(dominant*3+Math.floor(r()*3))%palettes.length],n=10+Math.floor(r()*11)+(dominant===2?4:0);let c={n,curve:[78,38,60,55,72][dominant]+Math.floor(r()*15),width:30+Math.floor(r()*24),rim:0,phase:10+Math.floor(r()*65),rpm:2,family:pick(families[dominant]),layers:2,finish:'custom',mode:'opposite',driver:20,driven:40,diam:400,thick:3,bore:8,gap:4,coverage:'full',reinforce:'on',ringPosition:30,ringWidth:6,rootWidth:6,rootLength:25,creatorActive:false,creatorLayers:[{sectors:12,strokes:[]}]};for(let i=0;i<5;i++){c['diskColor'+i]=palette[i%2];c['move'+i]=i===0?'cw':'ccw';c['speed'+i]=Math.round(([3,.7,1.5,1.2,2][dominant]+r())*10)/10;c['offset'+i]=i===1?c.phase:0}for(let k in c)if(typeof c[k]==='number')c[k]=String(c[k]);return {c,seed,dominant}}
+const $=k=>({value:config[k]}),num=k=>Number(config[k]),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),polar=(r,a)=>[r*Math.cos(a),r*Math.sin(a)],circle=(r,n=120)=>Array.from({length:n},(_,i)=>polar(r,i*2*Math.PI/n));
+function geometry(layer){let n=num('n'),R=num('diam')/2,hub=Math.max(R*.20,num('bore')/2+R*.045),rim=num('rim')/100,outer=R*(1-rim),pitch=2*Math.PI/n,curve=num('curve')/100,w=num('width')/100,sign=layer%2?-1:1,f=$('family').value,cov=$('coverage').value;function active(j){return cov==='full'||cov==='half'&&j<Math.ceil(n/2)||cov==='third'&&(j<Math.ceil(n/4)||j>=Math.floor(n/2)&&j<Math.floor(n/2)+Math.ceil(n/4))||cov==='sparse'&&j%2===0}function bend(t,r){return sign*curve*({golden:Math.log(r/hub)*1.2,flower:Math.sin(t*Math.PI)*1.1,wave:Math.sin(t*Math.PI*2)*.6,moire:t*2.1,spiral:Math.pow(t,1.3)*1.8,hook:2.3*t*t*t,feather:1.6*t+.25*Math.sin(t*2*Math.PI),crescent:1.7*Math.sin(t*Math.PI*.75),fan:.45*t,comet:2.5*t*t,zigzag:.9*t+.28*Math.sin(t*3*Math.PI),orbit:1.4*t+.55*Math.sin(t*Math.PI)}[f]||0)}function half(t){let base=pitch*w/2*(f==='comet'?.25+.75*Math.sin(Math.PI*t):f==='feather'?.35+.65*Math.sin(Math.PI*t):f==='hook'?.65+.35*t:.55+.45*Math.sin(Math.PI*t));let length=num('rootLength')/100,r=hub+(outer-hub)*t,desired=Math.asin(Math.min(.99,num('rootWidth')/(2*r))),fade=Math.max(0,1-t/length);return Math.min(pitch*.46,base+Math.max(0,desired-base)*fade*fade*(3-2*fade))}
+const ids=Array.from({length:n},(_,j)=>j).filter(active),paths=[];
+const span=outer-hub,ring=$('reinforce').value==='on'&&span>2;
+const ringThickness=Math.min(num('ringWidth'),span*.8);
+const center=clamp(hub+span*num('ringPosition')/100,hub+ringThickness/2+span*.02,outer-ringThickness/2-span*.02);
+const lo=ring?(center-ringThickness/2-hub)/span:0,hi=ring?(center+ringThickness/2-hub)/span:0;
+function point(t,a){let r=hub+span*t;return polar(r,bend(t,r)+a)}
+function arc(pts,t,a,b){let steps=Math.max(4,Math.ceil(Math.abs(b-a)*120));for(let q=1;q<=steps;q++)pts.push(point(t,a+(b-a)*q/steps))}
+function side(pts,j,sign,a,b){let steps=Math.max(8,Math.ceil(Math.abs(b-a)*96));for(let q=0;q<=steps;q++){let t=a+(b-a)*q/steps;pts.push(point(t,j*pitch+sign*half(t)))}}
+function pairs(fn){for(let k=0;k<ids.length;k++)fn(ids[k],ids[(k+1)%ids.length]+(k===ids.length-1?n:0))}
+function holes(a,b){pairs((j,next)=>{let pts=[];side(pts,j,1,a,b);arc(pts,b,j*pitch+half(b),next*pitch-half(b));side(pts,next,-1,b,a);arc(pts,a,next*pitch-half(a),j*pitch+half(a));paths.push(pts)})}
+if(rim>0){paths.push(circle(R,720));if(ring){holes(0,lo);holes(hi,1)}else holes(0,1)}
+else{let pts=[],base=ring?hi:0;pairs((j,next)=>{side(pts,j,-1,base,1);arc(pts,1,j*pitch-half(1),j*pitch+half(1));side(pts,j,1,1,base);arc(pts,base,j*pitch+half(base),next*pitch-half(base))});paths.push(pts);if(ring)holes(0,lo)}
+paths.push(circle(num('bore')/2,180));return paths}
+
+function path(p){return p.map((q,i)=>(i?'L':'M')+q.map(v=>v.toFixed(4)).join(' ')).join(' ')+' Z'}
+function draw(){let R=num('diam')/2,svg=document.getElementById('preview');svg.setAttribute('viewBox',[-R*1.1,-R*1.1,R*2.2,R*2.2].join(' '));svg.innerHTML=[0,1].map(i=>'<g><path fill-rule="evenodd" fill="'+config['diskColor'+i]+'" stroke="#392b222e" stroke-width=".7" d="'+geometry(i).map(path).join(' ')+'"/></g>').join('');frame()}
+function frame(){let svg=document.getElementById('preview');if(svg)[...svg.children].forEach((g,i)=>g.setAttribute('transform','rotate('+(angles[i]+num('offset'+i))+')'))}
+function tick(t){let dt=Math.min((t-last)/1000,.1);last=t;if(playing){angles=angles.map((a,i)=>(a+(i?-1:1)*num('speed'+i)*6*dt)%360);frame()}raf=requestAnimationFrame(tick)}
+function finish(){let result=make();config=result.c;angles=[0,0];playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;app.innerHTML='<div class="result"><p class="eyebrow">Tu esencia · '+result.seed.toString(16).toUpperCase().padStart(8,'0')+'</p><h1>'+titles[result.dominant]+'</h1><div class="stage"><svg id="preview" role="img" aria-label="Tu mandala cinética"></svg></div><button class="subtle" id="pause"></button><p>Una composición inspirada en tus respuestas.</p><label>Elige el diámetro<select id="size"></select></label><p id="price"></p><div class="actions"><button class="button" id="download">Descargar JSON</button><button class="subtle" id="again">Crear otra esencia</button></div></div>';let sizes=[30,40,50,60,80],select=document.getElementById('size');sizes.forEach(v=>select.add(new Option(v+' cm',v)));select.value='40';let products=catalog.collections[catalog.featured].products;function update(){config.diam=String(+select.value*10);let p=products.find(p=>p.available&&p.diameter===+select.value),fmt=n=>n.toLocaleString('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0});document.getElementById('price').textContent=p?'Referencia '+p.finish+': desde '+fmt(p.price.from)+(p.price.to?' hasta '+fmt(p.price.to):'')+'. Precio final por confirmar.':'Precio por cotizar.';draw()}select.onchange=update;update();let pause=document.getElementById('pause');pause.textContent=playing?'Pausar movimiento':'Reproducir movimiento';pause.onclick=()=>{playing=!playing;pause.textContent=playing?'Pausar movimiento':'Reproducir movimiento'};document.getElementById('download').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(config,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='kotan-esencia-'+result.seed.toString(16)+'-'+select.value+'cm.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};document.getElementById('again').onclick=start;last=performance.now();raf=requestAnimationFrame(tick)}
+start();
+</script></body></html>
